@@ -396,7 +396,8 @@
 }
 
 .aree-vicine__current,
-.aree-vicine__list a {
+.aree-vicine__list a,
+.aree-vicine__list span {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -425,7 +426,9 @@
   background: var(--color-map-current);
 }
 
-.aree-vicine__list a {
+/* lo <span> e' un comune senza pagina: stessa riga, senza freccia */
+.aree-vicine__list a,
+.aree-vicine__list span {
   position: relative;
   color: var(--color-text);
   font-weight: 400;
@@ -440,7 +443,8 @@
 }
 
 /* sul chiaro il solo cambio di colore non si vede: il segnale è la barretta + il rientro */
-.aree-vicine__list a::before {
+.aree-vicine__list a::before,
+.aree-vicine__list span::before {
   content: "";
   position: absolute;
   left: 0;
@@ -456,14 +460,20 @@
 
 .aree-vicine__list a:hover,
 .aree-vicine__list a.is-preview,
-.aree-vicine__list a.is-pinned {
+.aree-vicine__list a.is-pinned,
+.aree-vicine__list span:hover,
+.aree-vicine__list span.is-preview,
+.aree-vicine__list span.is-pinned {
   color: var(--color-primary);
   padding-left: 16px;
 }
 
 .aree-vicine__list a:hover::before,
 .aree-vicine__list a.is-preview::before,
-.aree-vicine__list a.is-pinned::before { opacity: 1; }
+.aree-vicine__list a.is-pinned::before,
+.aree-vicine__list span:hover::before,
+.aree-vicine__list span.is-preview::before,
+.aree-vicine__list span.is-pinned::before { opacity: 1; }
 
 .aree-vicine__list a:hover::after,
 .aree-vicine__list a.is-preview::after,
@@ -767,7 +777,8 @@
   }
 
   .aree-vicine__current,
-  .aree-vicine__list a {
+  .aree-vicine__list a,
+  .aree-vicine__list span {
     min-height: 52px;
     font-size: 1.15rem;
   }
@@ -826,3 +837,405 @@
     padding-right: 0;
   }
 }
+
+/* =========================================================
+   6. MAPPA DELLA PROVINCIA — Rank2/provincia-Bergamo.html
+   26 comuni, nessuno fisso. Mappa larga a sinistra, selettore stretto
+   a destra alto quanto la mappa. Sotto i 920px: mappa sopra, selettore
+   sotto a rotella, 4 comuni alla volta (js/aree.js, data-aree-ruota).
+========================================================= */
+
+.aree-vicine--provincia .aree-vicine__panel {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.aree-vicine--provincia .aree-vicine__content {
+  position: relative;
+}
+
+/* la lista non allunga la riga della griglia: l'altezza la decide la mappa */
+.aree-vicine--provincia .aree-vicine__list {
+  position: absolute;
+  inset: 0;
+  max-height: none;
+}
+
+/* il confine unico serve solo alla veste "macchia" */
+.aree-mappa__confini { display: none; }
+
+@media (max-width: 920px) {
+  .aree-vicine--provincia .aree-vicine__panel {
+    grid-template-columns: 1fr;
+  }
+
+  .aree-vicine--provincia .aree-vicine__list {
+    position: static;
+    max-height: calc(58px * 4 + 1px);
+    overflow-y: auto;
+    padding-right: 0.8rem;
+    scroll-snap-type: y mandatory;
+  }
+
+  .aree-vicine--provincia .aree-vicine__list > * {
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 720px) {
+  .aree-vicine--provincia .aree-vicine__list {
+    max-height: calc(52px * 4 + 1px);
+  }
+}
+
+/* =========================================================
+   7. PROPOSTE DI STILE DELLA MAPPA — in attesa di scelta (30/10/2026)
+   Una per pagina, ciascuna una classe sola sulla sezione:
+   --macchia (provincia-Bergamo) · --velo (cavernago) · --contorno (treviglio)
+========================================================= */
+
+/* A — i comuni serviti fanno una macchia oliva; i confini in un solo gruppo */
+.aree-vicine--macchia .aree-mappa__comune {
+  fill: var(--color-secondary);
+  stroke: none;
+}
+
+.aree-vicine--macchia .aree-mappa__comune.is-preview,
+.aree-vicine--macchia .aree-mappa__comune.is-pinned { fill: var(--color-text-light); }
+
+.aree-vicine--macchia .aree-mappa__comune:focus-visible { stroke: var(--color-text-light); }
+
+.aree-vicine--macchia .aree-mappa__confini {
+  display: inline;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.aree-vicine--macchia .aree-mappa__confini use {
+  fill: none;
+  stroke: var(--color-text-light);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* B — il riquadro prende il velo d'oro del footer e una cornice interna */
+.aree-vicine--velo .aree-vicine__map {
+  background:
+    linear-gradient(135deg, rgba(196, 154, 90, 0.08), transparent 34%),
+    var(--color-bg-dark);
+  outline: 1px solid rgba(248, 246, 239, 0.22);
+  outline-offset: -0.6rem;
+}
+
+/* C — la provincia si spegne nel riquadro: restano piene solo le città servite */
+.aree-vicine--contorno .aree-mappa__provincia { fill: var(--color-bg-dark); }
+
+/* =========================================================
+   8. TAVOLE DI STILE DELLA MAPPA DELLA PROVINCIA — 31/10/2026
+   In attesa della scelta di Gabriele. Quattro classi sulla sezione:
+   --atlante · --google · --incisa · --verde-curato.
+   I livelli in più dello SVG (carta, griglia, urbano, parchi, altri comuni,
+   acque, bordo, nomi, scala, segnaposto) restano spenti finché una classe
+   non li accende. Markup delle tavole: _reference/mappa-stili/.
+========================================================= */
+
+.aree-mappa__carta,
+.aree-mappa__griglia,
+.aree-mappa__urbano,
+.aree-mappa__parchi,
+.aree-mappa__altri,
+.aree-mappa__acque,
+.aree-mappa__bordo,
+.aree-mappa__nomi,
+.aree-mappa__scala,
+.aree-mappa__pin { display: none; pointer-events: none; }
+
+.aree-mappa__acque path,
+.aree-mappa__altri use,
+.aree-mappa__bordo use {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.aree-mappa__nomi { text-anchor: middle; paint-order: stroke; }
+
+/* 1 — ATLANTE: carta avorio, tinte storiche alternate, inchiostro marrone */
+.aree-vicine--atlante {
+  --atl-carta: #f4ecd6;
+  --atl-fuori: #e8dcbd;
+  --atl-inchiostro: #4a3526;
+  --atl-nero: #1f1a14;
+  --atl-acqua: #6f9bb8;
+}
+
+.aree-vicine--atlante .aree-vicine__map {
+  background: var(--atl-fuori);
+  outline: 1px solid var(--atl-inchiostro);
+  outline-offset: -0.6rem;
+}
+
+.aree-vicine--atlante .aree-mappa__provincia { fill: var(--atl-carta); stroke: none; }
+.aree-vicine--atlante .aree-mappa__altri,
+.aree-vicine--atlante .aree-mappa__acque,
+.aree-vicine--atlante .aree-mappa__bordo,
+.aree-vicine--atlante .aree-mappa__nomi,
+.aree-vicine--atlante .aree-mappa__scala { display: inline; }
+
+.aree-vicine--atlante .aree-mappa__altri use { stroke: var(--atl-inchiostro); stroke-width: 0.5; stroke-opacity: 0.5; }
+.aree-vicine--atlante .aree-mappa__comune { stroke: var(--atl-inchiostro); stroke-width: 0.8; }
+.aree-vicine--atlante .aree-mappa__comune[data-tinta="1"] { fill: #e6c3bd; }
+.aree-vicine--atlante .aree-mappa__comune[data-tinta="2"] { fill: #eedc9e; }
+.aree-vicine--atlante .aree-mappa__comune[data-tinta="3"] { fill: #c7d4b1; }
+.aree-vicine--atlante .aree-mappa__comune[data-tinta="4"] { fill: #bdd2de; }
+.aree-vicine--atlante .aree-mappa__comune[data-tinta="5"] { fill: #d5c8dd; }
+.aree-vicine--atlante .aree-mappa__comune.is-preview,
+.aree-vicine--atlante .aree-mappa__comune.is-pinned { fill: #b98d6a; }
+.aree-vicine--atlante .aree-mappa__comune:focus-visible { stroke: var(--atl-nero); }
+.aree-vicine--atlante .aree-mappa__acque path { stroke: var(--atl-acqua); stroke-width: 0.9; }
+.aree-vicine--atlante .aree-mappa__acque [data-lago] { fill: #c9dce6; stroke-width: 0.6; }
+.aree-vicine--atlante .aree-mappa__bordo-esterno { stroke: var(--atl-inchiostro); stroke-width: 1.8; }
+.aree-vicine--atlante .aree-mappa__nomi {
+  font-family: "Playfair Display", Georgia, serif;
+  font-variant: small-caps;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  fill: var(--atl-nero);
+}
+.aree-vicine--atlante .aree-mappa__scala rect { fill: var(--atl-carta); stroke: var(--atl-nero); stroke-width: 0.5; }
+.aree-vicine--atlante .aree-mappa__scala .aree-mappa__scala-pieno { fill: var(--atl-nero); }
+.aree-vicine--atlante .aree-mappa__scala text {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 9px;
+  fill: var(--atl-nero);
+}
+
+.aree-vicine--atlante .aree-vicine__list { border-top-color: rgba(74, 53, 38, 0.35); }
+.aree-vicine--atlante .aree-vicine__list a,
+.aree-vicine--atlante .aree-vicine__list span {
+  font-family: "Playfair Display", Georgia, serif;
+  font-variant: small-caps;
+  letter-spacing: 0.02em;
+  color: var(--atl-nero);
+  border-bottom-color: rgba(74, 53, 38, 0.35);
+}
+.aree-vicine--atlante .aree-vicine__list a::after { color: var(--atl-inchiostro); }
+.aree-vicine--atlante .aree-vicine__list a::before,
+.aree-vicine--atlante .aree-vicine__list span::before { background: var(--atl-inchiostro); }
+
+/* 2 — GOOGLE MAPS: fondo neutro, urbano e parchi, comuni evidenziati in corallo */
+.aree-vicine--google {
+  --g-terra: #f4f4f2;
+  --g-urbano: #e0e2e5;
+  --g-parco: #c6e7b9;
+  --g-acqua: #9ccbf0;
+  --g-confine: #9aa0a6;
+  --g-rosso: #ea4335;
+  --g-testo: #3c4043;
+}
+
+.aree-vicine--google .aree-vicine__map { background: var(--g-terra); outline: 1px solid #dadce0; outline-offset: -1px; }
+.aree-vicine--google .aree-mappa__provincia { fill: none; stroke: none; }
+.aree-vicine--google .aree-mappa__urbano,
+.aree-vicine--google .aree-mappa__parchi,
+.aree-vicine--google .aree-mappa__altri,
+.aree-vicine--google .aree-mappa__acque,
+.aree-vicine--google .aree-mappa__bordo,
+.aree-vicine--google .aree-mappa__nomi,
+.aree-vicine--google .aree-mappa__pin { display: inline; }
+.aree-vicine--google .aree-mappa__sede { display: none; }
+
+.aree-vicine--google .aree-mappa__urbano path { fill: var(--g-urbano); fill-rule: evenodd; }
+.aree-vicine--google .aree-mappa__parchi path { fill: var(--g-parco); }
+.aree-vicine--google .aree-mappa__altri use { stroke: var(--g-confine); stroke-width: 0.6; stroke-opacity: 0.7; }
+.aree-vicine--google .aree-mappa__bordo-esterno { stroke: var(--g-confine); stroke-width: 1.3; stroke-dasharray: 5 3; }
+.aree-vicine--google .aree-mappa__comune { fill: rgba(234, 67, 53, 0.1); stroke: var(--g-rosso); stroke-width: 1; }
+.aree-vicine--google .aree-mappa__comune.is-preview,
+.aree-vicine--google .aree-mappa__comune.is-pinned { fill: rgba(234, 67, 53, 0.28); }
+.aree-vicine--google .aree-mappa__comune:focus-visible { stroke: var(--g-testo); }
+.aree-vicine--google .aree-mappa__acque path { stroke: var(--g-acqua); stroke-width: 1.6; }
+.aree-vicine--google .aree-mappa__acque [data-lago] { fill: var(--g-acqua); stroke-width: 0.6; }
+.aree-vicine--google .aree-mappa__nomi {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  fill: var(--g-testo);
+  stroke: #fff;
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
+}
+.aree-vicine--google .aree-mappa__pin path { fill: var(--g-rosso); stroke: #b3261e; stroke-width: 0.6; }
+.aree-vicine--google .aree-mappa__pin circle { fill: #a50e0e; }
+
+.aree-vicine--google .aree-vicine__list { border-top-color: #dadce0; }
+.aree-vicine--google .aree-vicine__list a,
+.aree-vicine--google .aree-vicine__list span { color: var(--g-testo); border-bottom-color: #dadce0; }
+.aree-vicine--google .aree-vicine__list a::after { color: #70757a; }
+.aree-vicine--google .aree-vicine__list a::before,
+.aree-vicine--google .aree-vicine__list span::before { background: var(--g-rosso); }
+
+/* 3 — CARTA INCISA: carta con grana, monocromo verde-nero, tratteggio a 45° */
+.aree-vicine--incisa {
+  --inc-carta: #f4efe1;
+  --inc-inchiostro: #1d241f;
+}
+
+.aree-vicine--incisa .aree-vicine__map { background: var(--inc-carta); outline: 1px solid var(--inc-inchiostro); outline-offset: -0.6rem; }
+.aree-vicine--incisa .aree-mappa__provincia { fill: none; stroke: none; }
+.aree-vicine--incisa .aree-mappa__carta,
+.aree-vicine--incisa .aree-mappa__altri,
+.aree-vicine--incisa .aree-mappa__bordo,
+.aree-vicine--incisa .aree-mappa__nomi { display: inline; }
+
+.aree-vicine--incisa .aree-mappa__carta { opacity: 0.45; }
+.aree-vicine--incisa .aree-mappa__altri use { stroke: var(--inc-inchiostro); stroke-width: 0.5; stroke-opacity: 0.55; }
+.aree-vicine--incisa .aree-mappa__comune { fill: url(#mappa-tratteggio); stroke: var(--inc-inchiostro); stroke-width: 0.8; }
+.aree-vicine--incisa .aree-mappa__comune.is-preview,
+.aree-vicine--incisa .aree-mappa__comune.is-pinned { fill: var(--inc-inchiostro); fill-opacity: 0.35; }
+.aree-vicine--incisa .aree-mappa__comune:focus-visible { stroke: var(--inc-inchiostro); }
+.aree-mappa__tratto { stroke: #1d241f; stroke-width: 0.45; }
+.aree-vicine--incisa .aree-mappa__bordo-esterno { stroke: var(--inc-inchiostro); stroke-width: 3.6; }
+.aree-vicine--incisa .aree-mappa__bordo-interno { stroke: var(--inc-carta); stroke-width: 1.6; }
+.aree-vicine--incisa .aree-mappa__nomi {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  font-size: 11.5px;
+  font-weight: 500;
+  fill: var(--inc-inchiostro);
+  stroke: var(--inc-carta);
+  stroke-width: 2.2px;
+  stroke-linejoin: round;
+}
+
+.aree-vicine--incisa .aree-vicine__list { border-top-color: rgba(29, 36, 31, 0.45); }
+.aree-vicine--incisa .aree-vicine__list a,
+.aree-vicine--incisa .aree-vicine__list span {
+  font-family: "Playfair Display", Georgia, serif;
+  font-style: italic;
+  color: var(--inc-inchiostro);
+  border-bottom-color: rgba(29, 36, 31, 0.3);
+}
+.aree-vicine--incisa .aree-vicine__list a::after { color: var(--inc-inchiostro); }
+
+/* 4 — VERDE CURATO: la palette di oggi, con confini a tre spessori, toni alterni,
+   ombra sotto la provincia, acque, nomi e una griglia leggerissima */
+.aree-vicine--verde-curato .aree-mappa__griglia,
+.aree-vicine--verde-curato .aree-mappa__altri,
+.aree-vicine--verde-curato .aree-mappa__acque,
+.aree-vicine--verde-curato .aree-mappa__bordo,
+.aree-vicine--verde-curato .aree-mappa__nomi { display: inline; }
+
+.aree-mappa__griglia-linea { stroke: rgba(248, 246, 239, 0.06); stroke-width: 0.6; }
+.aree-vicine--verde-curato .aree-mappa__provincia { stroke: none; filter: url(#mappa-ombra); }
+.aree-vicine--verde-curato .aree-mappa__altri use { stroke: rgba(248, 246, 239, 0.16); stroke-width: 0.5; }
+.aree-vicine--verde-curato .aree-mappa__comune { fill: var(--color-secondary); stroke: rgba(248, 246, 239, 0.62); stroke-width: 1.1; }
+.aree-vicine--verde-curato .aree-mappa__comune[data-tono="2"] { fill-opacity: 0.72; }
+.aree-vicine--verde-curato .aree-mappa__comune[data-tono="3"] { fill-opacity: 0.48; }
+.aree-vicine--verde-curato .aree-mappa__comune.is-preview,
+.aree-vicine--verde-curato .aree-mappa__comune.is-pinned { fill: var(--color-text-light); fill-opacity: 1; }
+.aree-vicine--verde-curato .aree-mappa__bordo-esterno { stroke: rgba(248, 246, 239, 0.5); stroke-width: 2; }
+.aree-vicine--verde-curato .aree-mappa__acque path { stroke: rgba(248, 246, 239, 0.5); stroke-width: 1.2; }
+.aree-vicine--verde-curato .aree-mappa__acque [data-lago] { fill: rgba(248, 246, 239, 0.2); stroke-width: 0.6; }
+.aree-vicine--verde-curato .aree-mappa__nomi {
+  font-family: "Inter", Arial, sans-serif;
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  fill: var(--color-text-light);
+  stroke: rgba(32, 63, 47, 0.75);
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.aree-vicine--verde-curato .aree-vicine__content {
+  border-radius: var(--radius-image);
+  background: var(--color-bg-dark);
+}
+.aree-vicine--verde-curato .aree-vicine__list {
+  margin: clamp(1rem, 2vw, 1.4rem);
+  border-top-color: rgba(248, 246, 239, 0.16);
+}
+.aree-vicine--verde-curato .aree-vicine__list a,
+.aree-vicine--verde-curato .aree-vicine__list span {
+  font-size: 1rem;
+  color: rgba(248, 246, 239, 0.86);
+  border-bottom-color: rgba(248, 246, 239, 0.14);
+}
+.aree-vicine--verde-curato .aree-vicine__list a::after { color: rgba(248, 246, 239, 0.55); }
+.aree-vicine--verde-curato .aree-vicine__list a:hover,
+.aree-vicine--verde-curato .aree-vicine__list a.is-preview,
+.aree-vicine--verde-curato .aree-vicine__list a.is-pinned,
+.aree-vicine--verde-curato .aree-vicine__list span:hover,
+.aree-vicine--verde-curato .aree-vicine__list span.is-preview,
+.aree-vicine--verde-curato .aree-vicine__list span.is-pinned,
+.aree-vicine--verde-curato .aree-vicine__list a.is-pinned::after { color: var(--color-text-light); }
+.aree-vicine--verde-curato .aree-vicine__list a:focus-visible { outline-color: var(--color-text-light); }
+
+/* =========================================================
+   9. PAGINE COMUNE NUOVE (Fronte 5) — 13/11/2026
+   Hero delle due pilota + mappa con base condivisa in
+   /img/mappa-comuni-base.svg (stile «Google Maps» rosso,
+   DESIGN-BRIEF §9 e deroga §19). Il resto usa le classi esistenti.
+========================================================= */
+
+.aree-hero--cologno-al-serio {
+  background-image:
+    linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)),
+    url("/img/aree/giardino-sassi-bianchi-lampione.jpg");
+}
+
+.aree-hero--martinengo {
+  background-image:
+    linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)),
+    url("/img/aree/aiuole-terrazzate-muretti.jpg");
+}
+
+/* mappa delle pagine comune nuove: base condivisa + comune della pagina sopra.
+   Stili dei livelli: classi esistenti .aree-vicine--google (§8). */
+.aree-vicine__mappa-base { position: relative; }
+.aree-vicine__mappa-base img,
+.aree-vicine__mappa-base svg { display: block; width: 100%; height: auto; }
+.aree-vicine__mappa-base svg { position: absolute; inset: 0; height: 100%; }
+.aree-vicine__credit { margin: 0.5rem 0 0; font-size: 0.7rem; color: #3c4043; text-align: right; }
+
+/* link nel testo della tabella: stessi valori del link testuale interno (DESIGN-BRIEF §20) */
+.aree-faq__trow .aree-faq__a a {
+  color: var(--color-primary);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(196, 154, 90, 0.55);
+  transition: color var(--transition), border-color var(--transition);
+}
+.aree-faq__trow .aree-faq__a a:hover {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* i tre punti sotto la mappa, nella stessa sezione: righe della tabella editoriale (§07) */
+.aree-vicine__punti {
+  width: min(100%, var(--container));
+  margin: clamp(2rem, 4vw, 3rem) auto 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* accanto alla mappa: stacco fra distanza e sopralluogo */
+.aree-vicine__content p + h3 { margin-top: 1.6rem; }
+
+/* pagine comune nuove: foto dei contatti centrata in altezza sul testo */
+.aree-vicine--google ~ .contact--no-links { align-items: center; }
+
+/* i tre punti sotto la mappa: in ogni riga il titolo è largo quanto serve, mai oltre metà;
+   il testo parte sempre alla stessa distanza dal suo titolo e prende il resto della riga. */
+.aree-vicine__punti .aree-faq__trow {
+  grid-template-columns: fit-content(50%) minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+@media (max-width: 720px) {
+  .aree-vicine__punti .aree-faq__trow { grid-template-columns: 1fr; gap: 0.4rem; }
+}
+
+/* sezione comune delle pagine nuove: il titolo H2 usa tutta la larghezza (Simone, 13/11) */
+.aree-vicine--google .aree-vicine__head h2 { max-width: none; }

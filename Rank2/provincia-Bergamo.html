@@ -28,6 +28,7 @@
 <meta name="theme-color" content="#ffffff">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/provincia-bergamo.css">
+  <link rel="stylesheet" href="/css/style-aree.css">
 
   
 </head>
@@ -96,27 +97,11 @@
         },
         {
           "@type": "City",
-          "name": "Albino"
-        },
-        {
-          "@type": "City",
           "name": "Caravaggio"
         },
         {
           "@type": "City",
           "name": "Stezzano"
-        },
-        {
-          "@type": "City",
-          "name": "Alzano Lombardo"
-        },
-        {
-          "@type": "City",
-          "name": "Osio Sotto"
-        },
-        {
-          "@type": "City",
-          "name": "Nembro"
         }
       ]
     },
@@ -202,27 +187,11 @@
         },
         {
           "@type": "City",
-          "name": "Albino"
-        },
-        {
-          "@type": "City",
           "name": "Caravaggio"
         },
         {
           "@type": "City",
           "name": "Stezzano"
-        },
-        {
-          "@type": "City",
-          "name": "Alzano Lombardo"
-        },
-        {
-          "@type": "City",
-          "name": "Osio Sotto"
-        },
-        {
-          "@type": "City",
-          "name": "Nembro"
         }
       ]
     },
@@ -403,138 +372,196 @@
 </aside>
   </section>
 
-  <section class="area-rank2-cities" id="aree-servite">
-    <div class="rank2-section-heading rank2-section-heading--center rank2-cities-heading">
-  <p class="section-eyebrow">Aree servite</p>
-  <h2>Dove lavoriamo nella provincia di Bergamo</h2>
-  <p>
-    Dodici comuni hanno una pagina dedicata, con i lavori che ci arrivano più spesso da quella zona e le risposte alle domande di chi ci abita. Se il tuo non è in elenco non cambia niente: serviamo tutta la provincia.
-  </p>
-</div>
+  <section class="aree-vicine aree-vicine--provincia aree-vicine--macchia" id="aree-servite" data-aree-mappa data-aree-ruota>
+    <header class="aree-vicine__head">
+      <p class="aree-vicine__eyebrow">Aree servite</p>
+      <h2>Dove lavoriamo nella provincia di Bergamo</h2>
+      <p class="aree-vicine__intro">Dei ventisei comuni sulla mappa, dieci hanno una pagina dedicata, con i lavori che ci arrivano più spesso da quella zona e le risposte alle domande di chi ci abita. Se il tuo non è in elenco non cambia niente: serviamo tutta la provincia.</p>
+    </header>
+    <div class="aree-vicine__panel">
+      <div class="aree-vicine__map">
+        <svg viewBox="20 608 700 566" role="group" aria-label="Mappa dei comuni serviti in provincia di Bergamo, con la sede di Cavernago" focusable="false">
+          <defs>
+            <path id="provincia-bergamo" d="M177.4 1081L171.9 1092.2L163 1100L161.5 1108.4L128.4 1108.4L124.6 1103.5L116.8 1075.5L121.4 1061.1L115.3 1059L98.7 1043.7L89.8 1031.4L90.2 1024.7L116.8 1036.5L125.7 1018.6L125.3 1012.3L127.7 996.8L114.2 995.6L112 987.7L102.4 974.3L98.3 953.1L100.5 943.2L97.6 929L104.8 922.5L108.7 915.5L113.5 895.1L106.8 877.9L105.3 867.4L89.3 822.8L85.2 819.5L62.5 808.8L61.2 794.6L60.1 779L51.4 767.2L50.6 750.9L37.5 742.7L34.2 742.3L30.3 741.8L19.6 726.2L6.3 716.2L12.9 692.2L14.4 690.6L14.2 675L4.8 661L1.7 633.7L2.8 626.1L12.6 610.4L12.6 602.5L0 582.7L6.1 577.8L24.2 575.9L30.1 569.4L8.5 546.1L5.2 538.9L13.9 534.2L27.9 545.4L41.6 538.4L43.6 525.3L60.4 525.8L61.9 519.7L51.2 495.2L43.4 487.8L33.1 469.3L34.6 445.8L34.9 445.5L25.7 424.7L30.5 409.1L47.7 404.9L51 398.8L73.4 389.9L87.2 392.3L95.7 389.5L93.9 383.6L78.7 367L73.7 365.2L87.4 360.5L75.2 349.1L74.1 336.2L86.3 325L100.7 306.7L102 290.6L115.7 262.1L111.4 236.6L105.3 234.7L92.6 223.2L76.1 219.5L65.2 204.1L64.1 177.8L60.1 164.5L50.1 158.4L50.6 147.6L55.8 140.6L83.9 142L99.2 140.8L105.3 141.1L108.3 134.8L129 136.2L134.7 123.5L140.3 120.9L162.6 124.2L173.2 119.1L180.2 112.7L190 95.6L193.7 84.2L215.5 77.8L228.2 79L239.9 63.8L242.1 55.3L273.9 54.2L289 58.6L297.2 64.5L316.6 60.3L323.2 48.3L334.5 49L357.2 58.6L367.4 50.4L373.9 52.8L397.3 48.8L407.1 53.2L424.9 66.8L434.5 68.2L443 66.6L447.4 73.6L472.4 77.8L478.8 83.7L492.7 78.8L509.7 79.5L522.3 71L539.6 80.6L566.1 79.2L564.2 65.9L576.8 57.9L613.4 43.8L626.9 43.1L647.9 46.2L660.1 44.1L662 36.8L668.3 32.6L692.5 32.4L692.5 20.4L701.5 9.4L718.9 6.8L733.5 11.5L747 10.3L751.6 4.2L769 5.9L783.2 1.2L796.3 0L806.3 11L805 19.2L792.3 40.8L796 63.3L804.5 71.7L827.8 56.7L843.8 55.3L858.6 62.1L886.5 60.7L894.1 70.3L915 70.3L921.6 78.1L931.1 79.7L938.3 72L958.2 76.2L955.8 88.6L964.7 99.9L984.1 98.2L991.1 107.1L991.3 117L1000 124.7L998.9 129.8L985.2 141.8L960.1 142.7L931.4 148.1L915 162.2L910.2 176.4L901.3 184.4L895 191.7L896.9 206.9L891.3 212.2L874.9 218.8L850.3 225.1L827.4 238.7L820.2 255.8L819.1 270.5L819.1 271L806.5 283.8L797.6 286.2L793 301.6L798.9 316.1L796.9 324.5L810.2 348.4L812.4 362.6L816.1 367.3L842.9 386.2L854.4 392.7L862.3 402.3L857.5 422.2L827.6 450.2L826.1 460.9L811.3 486.4L795.8 501.3L776 510.9L766.6 517.9L757 533.7L753.5 541.7L752 546.3L745.9 576.2L753.1 596.7L760.1 617.4L757.2 635.1L755.5 645.6L751.1 673.3L759 707.6L756.2 719L747.4 726.7L733.3 733L678.6 737.8L645.9 747.6L632.8 752L626.1 748.8L608 749.7L602.7 756L603 763.9L598.4 776.9L591.9 783.2L584 777.2L578.1 788.6L562 809L558.9 821.8L550.9 847.2L541.1 859.5L526.9 847.4L519.7 850.2L517.3 846.5L509 855.5L495.8 858.6L499.9 871.4L501.2 892L488.6 893L485.1 900.2L487.3 917.1L484.2 919.7L478.8 942.7L478.5 952.9L499.2 969.2L498.6 982.2L498.6 1004.5L505.8 1011.2L512.7 1031.8L512.7 1046.2L518.6 1047.2L522.8 1057.4L522.3 1062.9L535 1085.2L544.6 1096.1L547 1107.5L544.1 1115.6L542.4 1126.7L543.7 1165.9L523.9 1155.7L512.7 1159.4L504.5 1153.8L497.7 1132L492.7 1124.4L482.9 1123.9L475 1129L467.6 1117.2L462 1115.1L451.3 1121.2L463.3 1133.2L447.4 1146.4L443.5 1174L421 1167.5L414.9 1162.2L396.2 1161L397.5 1145.3L390.5 1122.1L385.3 1114.9L376.6 1116.3L367.8 1094.7L355.4 1087.8L348 1077.8L338 1079.6L335.6 1070.4L329.9 1069.4L321.4 1070.1L308.8 1102.8L309.7 1107.9L299 1111.6L293.3 1137.4L289.4 1141.8L264.3 1148.7L250.4 1119.3L242.1 1113L232.3 1111.4L221.4 1115.6L213.3 1116L201.4 1101.9L199.4 1082L180.6 1085L177.4 1081Z"></path>
+            <path id="albano-sant-alessandro" d="M429.7 696.9L420.6 703.4L415.6 720.8L421.7 727.4L414.5 736L411.2 736.4L409.2 726.7L382.7 718.3L371.3 711.3L383.5 699.7L388.5 700.1L408.1 687.1L415.6 687.6L429.7 696.9Z"></path>
+            <path id="antegnate" d="M463.9 1037.9L470.3 1070.6L426.9 1080.8L417.7 1091.7L413.6 1075.2L399.7 1072.4L390.9 1065.7L426.9 1037.9L440 1037L441.3 1042.8L463.9 1037.9Z"></path>
+            <path id="bariano" d="M338 991.7L342.8 1007.7L339.9 1017.9L343.2 1040.2L331.4 1041.6L316.4 1037.9L305.1 1029.5L296.4 996.8L302 998L323.6 991.9L338 991.7Z"></path>
+            <path id="bergamo" d="M285.5 752.7L282.2 745.3L260.8 766.7L240.1 750.6L230.3 762L232.3 735.3L235.1 724.8L222.7 707.8L216.8 694.5L214.4 687.8L219.4 671.5L213.8 649.4L221.4 638.9L236.9 641.7L251 640.7L258.7 654.2L274.6 641.9L294.6 632.8L314.9 671.2L321.4 675.7L318.6 682.2L324 705.7L328.2 709L313.8 724.8L294.2 729.7L297.2 747.6L285.5 752.7Z"></path>
+            <path id="brignano-gera-d-adda" d="M285.5 932.2L298.1 945.9L299.6 953.6L263.7 968.5L259.8 989.1L246.9 989.4L246.9 983.1L234 978.5L230.1 981L213.1 961.7L228.2 947.8L227.7 937.8L259.8 930.8L277.6 927.8L285.5 932.2Z"></path>
+            <path id="calcio" d="M470.3 1070.6L463.9 1037.9L455 998.4L464.8 997L490.7 992.2L498.6 982.2L498.6 1004.5L505.8 1011.2L512.7 1031.8L512.7 1046.2L518.6 1047.2L522.8 1057.4L492.7 1075.5L474 1084.5L470.3 1070.6Z"></path>
+            <path id="caravaggio" d="M296.4 996.8L305.1 1029.5L284.8 1030.2L270.9 1047.6L277.2 1078.7L277.6 1113.3L282 1131.4L289.4 1141.8L264.3 1148.7L250.4 1119.3L248 1105.8L235.3 1080.6L224.2 1073.8L212.7 1072.4L208.8 1061.1L204.6 1034.9L215.3 1035.1L215.5 1025.8L228.4 1009.8L230.1 981L234 978.5L246.9 983.1L246.9 989.4L259.8 989.1L261.9 999.8L290.7 995.4L296.4 996.8Z"></path>
+            <path id="castelli-calepio" d="M584 777.2L578.1 788.6L562 809L558.9 821.8L550.9 847.2L541.1 859.5L526.9 847.4L519.7 850.2L529.1 835.1L537.4 830.9L541.5 808.6L540.9 797.4L543.9 768.3L557.2 773L570.1 759.5L575.9 758.6L588.4 765.3L584 777.2Z"></path>
+            <path id="cavernago" d="M373.9 796L396.4 801.6L399.2 817.9L410.5 836.7L402.3 842.8L402.3 851.4L375 847.9L363.3 849.5L362.8 824.6L362.6 810.9L365.2 810L373.9 796Z"></path>
+            <path id="chiuduno" d="M477.2 800.2L471.6 790.2L476.6 763L502.1 754.1L523.4 749.5L520.6 764.6L511.7 777.2L502.3 799.7L500.3 802.8L477.2 800.2Z"></path>
+            <path id="cividate-al-piano" d="M498.6 982.2L490.7 992.2L464.8 997L474.6 979.4L452.6 981.7L451.7 968.5L454.3 958.9L439.3 961.5L446.1 938.5L454.6 938.5L462.8 928.1L484.2 919.7L478.8 942.7L478.5 952.9L499.2 969.2L498.6 982.2Z"></path>
+            <path id="cologno-al-serio" d="M298.1 945.9L285.5 932.2L288.1 928.8L290.5 905.5L295.3 896.9L329.5 876.7L356.9 864.8L356.5 870.4L365 898.5L363.3 925.5L354.3 950.8L330.4 943.2L307.5 940.4L298.1 945.9Z"></path>
+            <path id="dalmine" d="M151.9 780.2L159.5 760.9L167.1 762.3L203.3 760L207.5 756.2L216.8 767.9L227.3 773.7L225.1 792.1L222.5 798.3L204.2 806L191.8 803.2L183.7 806L146.2 796.7L151.9 780.2Z"></path>
+            <path id="martinengo" d="M446.1 938.5L439.3 961.5L418 966.1L399.2 972.2L361.3 958.9L354.3 950.8L363.3 925.5L365 898.5L384.8 896.5L412.1 897.2L423.6 900.6L436.9 906L447.8 926.9L446.1 938.5Z"></path>
+            <path id="mozzanica" d="M289.4 1141.8L282 1131.4L277.6 1113.3L277.2 1078.7L282.6 1078.2L291.8 1065.5L305.3 1053.9L312.7 1051.6L327.7 1054.1L331 1066.4L329.9 1069.4L321.4 1070.1L308.8 1102.8L309.7 1107.9L299 1111.6L293.3 1137.4L289.4 1141.8Z"></path>
+            <path id="palazzolo-sull-oglio" d="M519.7 850.4L526.9 847.6L541.1 859.4L551.1 847.3L558.9 821.8L560.2 824.1L587 831.1L600.5 830.8L592.9 837.3L596.6 849.2L592.7 854.8L575.7 863.1L569.4 880.8L567.4 900.8L559.4 920.5L548.7 924.5L545.4 934.9L536.3 947L530.6 943.5L522.3 908.9L513.2 910.1L509.5 890.8L501.4 892L499.9 871.3L495.7 858.7L509 855.7L517.3 846.6Z"></path>
+            <path id="palosco" d="M466.6 856L473.5 855.8L484 860L495.8 858.6L499.9 871.4L501.2 892L488.6 893L485.1 900.2L487.3 917.1L484.2 919.7L462.8 928.1L454.6 938.5L446.1 938.5L447.8 926.9L449.8 913.9L454.8 904.6L457.6 874.8L454.3 864.8L459.4 859.5L466.6 856Z"></path>
+            <path id="romano-di-lombardia" d="M343.2 1040.2L339.9 1017.9L342.8 1007.7L338 991.7L339.3 983.3L354.3 950.8L361.3 958.9L399.2 972.2L398.1 983.3L407.9 980.8L426 992.2L430.2 1002.1L417.3 1004L394.4 1012.1L398.1 1033.7L385.3 1035.8L378.7 1043.2L374.2 1038.8L343.2 1040.2Z"></path>
+            <path id="seriate" d="M371.3 711.3L382.7 718.3L379.2 731.6L368.1 744.1L370.5 760.6L364.3 760.4L371.3 781.6L373.9 796L365.2 810L357.6 772.1L345.6 753.4L324.7 741.3L319.7 728.8L313.8 724.8L328.2 709L336.2 699L349.1 703.2L353.9 709.9L371.3 711.3Z"></path>
+            <path id="stezzano" d="M260.8 766.7L270.2 768.1L282.9 782.8L275 790.4L272 812.1L248.6 816.7L243.6 815.8L237.7 801.1L225.1 792.1L227.3 773.7L230.3 762L240.1 750.6L260.8 766.7Z"></path>
+            <path id="trescore-balneario" d="M484.6 639.6L494 636.3L494 641L504.7 653.1L521.5 666.6L523.6 672.4L516.5 682.7L522.3 691.3L521.7 701.8L507.5 699.7L494.2 705L494 720.8L531.5 728.1L547.4 735.3L546.5 739.7L533.4 748.8L522.3 744.4L522.6 736.2L514.1 730.9L490.1 722.5L470.3 718.5L459.4 720.6L459.1 714.8L458.1 709.9L470.9 701.3L472.4 683.4L469.6 676.8L476.6 669.4L483.1 651.2L484.6 639.6Z"></path>
+            <path id="treviglio" d="M125.3 1012.3L127.7 996.8L125.7 989.6L145.1 985.2L144.3 968.9L148.6 964.3L145.3 942.7L166 940.8L176.1 930.8L187.4 929.7L185.2 916.9L214.4 931.8L216.2 940.1L206.6 941.3L200.5 951.1L210.9 953.6L213.1 961.7L230.1 981L228.4 1009.8L215.5 1025.8L215.3 1035.1L204.6 1034.9L195.2 1031.6L168 1042.1L167.4 1035.3L146.2 1024.7L132.5 1010.7L125.3 1012.3Z"></path>
+            <path id="urgnano" d="M362.8 824.6L363.3 849.5L355.9 850L356.9 864.8L329.5 876.7L295.3 896.9L283.1 876.2L281.1 858.8L283.9 841.1L304 836L336.7 830.7L344.3 824.9L362.8 824.6Z"></path>
+            <path id="verdello" d="M219.7 895.8L213.6 884.4L214 882.5L214.9 862.8L212.9 836.9L242.1 830.7L249.7 851.1L256.7 863L250.6 875.3L236.7 877.9L227.5 882.7L219.7 895.8Z"></path>
+            <path id="villongo" d="M603.4 707.6L615.2 721.8L609.1 733.4L608 749.7L602.7 756L578.6 749L570.9 752.7L564.8 741.8L562.4 728.5L564 725.3L570.5 726L592.9 720.6L603.4 707.6Z"></path>
+            <path id="zanica" d="M282.9 782.8L292.9 777.9L309.4 762L315.8 760L321.6 758.1L317.7 775.1L328.6 802.8L338 809.7L362.6 810.9L362.8 824.6L344.3 824.9L336.7 830.7L304 836L283.9 841.1L275 812.3L272 812.1L275 790.4L282.9 782.8Z"></path>
+          </defs>
 
-  <article class="rank2-featured-city">
-  <div class="rank2-featured-city__text" style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: clamp(1rem, 3vw, 2rem); align-items: start;">
-    <span class="rank2-city-number" style="grid-column: 1; grid-row: 1; margin-top: 0.15rem; margin-bottom: 0; font-size: 1.65rem; line-height: 1;">&gt;</span>
-    <h3 style="grid-column: 2; grid-row: 1;">Bergamo</h3>
+          <use class="aree-mappa__provincia" href="#provincia-bergamo"></use>
 
-    <p style="grid-column: 2;">
-      In città si lavora quasi sempre in spazi chiusi: cortili condominiali, giardini di poche decine di metri, terrazze. Il tema non è tagliare l’erba, è entrare e uscire senza bloccare passaggi e ingressi, e portare via il verde tagliato dove non c’è dove appoggiarlo.
-</p>
+          <!-- i 26 comuni serviti: nessuno è fisso sull'indice della provincia -->
+          <use class="aree-mappa__comune" href="#albano-sant-alessandro" data-comune="albano-sant-alessandro"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Albano Sant’Alessandro sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#antegnate" data-comune="antegnate"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Antegnate sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#bariano" data-comune="bariano"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Bariano sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#bergamo" data-comune="bergamo"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Bergamo sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#brignano-gera-d-adda" data-comune="brignano-gera-d-adda"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Brignano Gera d’Adda sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#calcio" data-comune="calcio"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Calcio sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#caravaggio" data-comune="caravaggio"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Caravaggio sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#castelli-calepio" data-comune="castelli-calepio"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Castelli Calepio sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#cavernago" data-comune="cavernago"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Cavernago sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#chiuduno" data-comune="chiuduno"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Chiuduno sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#cividate-al-piano" data-comune="cividate-al-piano"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Cividate al Piano sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#cologno-al-serio" data-comune="cologno-al-serio"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Cologno al Serio sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#dalmine" data-comune="dalmine"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Dalmine sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#martinengo" data-comune="martinengo"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Martinengo sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#mozzanica" data-comune="mozzanica"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Mozzanica sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#palazzolo-sull-oglio" data-comune="palazzolo-sull-oglio"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Palazzolo sull’Oglio sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#palosco" data-comune="palosco"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Palosco sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#romano-di-lombardia" data-comune="romano-di-lombardia"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Romano di Lombardia sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#seriate" data-comune="seriate"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Seriate sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#stezzano" data-comune="stezzano"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Stezzano sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#trescore-balneario" data-comune="trescore-balneario"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Trescore Balneario sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#treviglio" data-comune="treviglio"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Treviglio sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#urgnano" data-comune="urgnano"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Urgnano sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#verdello" data-comune="verdello"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Verdello sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#villongo" data-comune="villongo"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Villongo sulla mappa"></use>
+          <use class="aree-mappa__comune" href="#zanica" data-comune="zanica"
+               role="button" tabindex="0" aria-pressed="false"
+               aria-label="Evidenzia Zanica sulla mappa"></use>
 
-    <p style="grid-column: 2;">
-      I muri alti e le piante vicine creano ombra fissa per mezza giornata, e lì il prato si dirada sempre negli stessi punti. Prima di una <a href="/Rank2/realizzazione-manutenzione-giardino.html">realizzazione giardino</a> conviene guardare quante ore di sole diretto arrivano davvero: a volte la risposta è un miscuglio da ombra, altre volte è alleggerire la chioma che fa ombra.
-</p>
+          <!-- i confini in un solo gruppo: i lati condivisi non si sommano -->
+          <g class="aree-mappa__confini" aria-hidden="true">
+            <use href="#albano-sant-alessandro"></use>
+            <use href="#antegnate"></use>
+            <use href="#bariano"></use>
+            <use href="#bergamo"></use>
+            <use href="#brignano-gera-d-adda"></use>
+            <use href="#calcio"></use>
+            <use href="#caravaggio"></use>
+            <use href="#castelli-calepio"></use>
+            <use href="#cavernago"></use>
+            <use href="#chiuduno"></use>
+            <use href="#cividate-al-piano"></use>
+            <use href="#cologno-al-serio"></use>
+            <use href="#dalmine"></use>
+            <use href="#martinengo"></use>
+            <use href="#mozzanica"></use>
+            <use href="#palazzolo-sull-oglio"></use>
+            <use href="#palosco"></use>
+            <use href="#romano-di-lombardia"></use>
+            <use href="#seriate"></use>
+            <use href="#stezzano"></use>
+            <use href="#trescore-balneario"></use>
+            <use href="#treviglio"></use>
+            <use href="#urgnano"></use>
+            <use href="#verdello"></use>
+            <use href="#villongo"></use>
+            <use href="#zanica"></use>
+          </g>
 
-    <a class="rank2-text-link" href="/Rank2/aree/bergamo.html" style="grid-column: 2;">Vai alla pagina dedicata a Bergamo</a>
-  </div>
-
-  <figure class="rank2-featured-city__image">
-    <img src="/img/rank2/bergamo-realizzazioni.jpg" alt="Prima e dopo dello stesso giardino: terra nuda con gli attrezzi, poi prato verde con l'irrigatore in funzione" width="1024" height="848" loading="lazy">
-  </figure>
-</article>
-
-
-<div class="rank2-city-list">
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Cavernago</h3>
-      <p>A Cavernago abbiamo la sede, quindi ci passiamo praticamente ogni giorno: taglio prato, rifinitura dei bordi, pulizia finale. Sono lavorazioni semplici solo in apparenza, perché quello che si nota è come resta il giardino a fine lavoro.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/cavernago.html">Giardiniere a Cavernago</a>
+          <!-- la bandierina della sede, sempre per ultima -->
+          <g class="aree-mappa__sede" aria-hidden="true">
+            <path class="aree-mappa__sede-asta" d="M383.3 826.5 L383.3 782" fill="none"></path>
+            <path class="aree-mappa__sede-punta" d="M383.3 782 L412.5 790.5 L383.3 799 Z"></path>
+            <circle class="aree-mappa__sede-base" cx="383.3" cy="826.5" r="3.4"></circle>
+          </g>
+        </svg>
+      </div>
+      <div class="aree-vicine__content">
+        <div class="aree-vicine__list">
+          <span data-comune="albano-sant-alessandro">Albano Sant’Alessandro</span>
+          <span data-comune="antegnate">Antegnate</span>
+          <span data-comune="bariano">Bariano</span>
+          <a href="/Rank2/aree/bergamo.html" data-comune="bergamo">Bergamo</a>
+          <span data-comune="brignano-gera-d-adda">Brignano Gera d’Adda</span>
+          <span data-comune="calcio">Calcio</span>
+          <a href="/Rank2/aree/caravaggio.html" data-comune="caravaggio">Caravaggio</a>
+          <span data-comune="castelli-calepio">Castelli Calepio</span>
+          <a href="/Rank2/aree/cavernago.html" data-comune="cavernago">Cavernago</a>
+          <span data-comune="chiuduno">Chiuduno</span>
+          <span data-comune="cividate-al-piano">Cividate al Piano</span>
+          <a href="/Rank2/aree/cologno-al-serio.html" data-comune="cologno-al-serio">Cologno al Serio</a>
+          <a href="/Rank2/aree/dalmine.html" data-comune="dalmine">Dalmine</a>
+          <a href="/Rank2/aree/martinengo.html" data-comune="martinengo">Martinengo</a>
+          <span data-comune="mozzanica">Mozzanica</span>
+          <span data-comune="palazzolo-sull-oglio">Palazzolo sull’Oglio</span>
+          <span data-comune="palosco">Palosco</span>
+          <a href="/Rank2/aree/romano-di-lombardia.html" data-comune="romano-di-lombardia">Romano di Lombardia</a>
+          <a href="/Rank2/aree/seriate.html" data-comune="seriate">Seriate</a>
+          <a href="/Rank2/aree/stezzano.html" data-comune="stezzano">Stezzano</a>
+          <span data-comune="trescore-balneario">Trescore Balneario</span>
+          <a href="/Rank2/aree/treviglio.html" data-comune="treviglio">Treviglio</a>
+          <span data-comune="urgnano">Urgnano</span>
+          <span data-comune="verdello">Verdello</span>
+          <span data-comune="villongo">Villongo</span>
+          <span data-comune="zanica">Zanica</span>
+        </div>
+      </div>
     </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Treviglio</h3>
-      <p>A Treviglio si possono gestire riordini completi con rasaerba, decespugliatore e soffiatore. Prima si abbassa il volume del verde, poi si rifiniscono bordi, muri e passaggi.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/treviglio.html">Giardiniere a Treviglio</a>
-    </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Seriate</h3>
-      <p>Per un giardino a Seriate il lavoro può riguardare siepi, arbusti e aiuole da riportare in ordine. Tagliasiepi e forbici servono a contenere il verde senza lasciare tagli irregolari.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/seriate.html">Giardiniere a Seriate</a>
-    </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Dalmine</h3>
-      <p>A Dalmine si possono controllare irrigatori, getti e copertura del prato. Prima di intervenire sull’erba conviene verificare se l’acqua arriva davvero in modo uniforme.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/dalmine.html">Giardiniere a Dalmine</a>
-    </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Romano di Lombardia</h3>
-      <p>Per un intervento a Romano di Lombardia si può organizzare una manutenzione con taglio, raccolta del verde e sistemazione dei bordi. Così il giardino resta gestibile senza doverlo recuperare ogni volta da capo.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/romano-di-lombardia.html">Giardiniere a Romano di Lombardia</a>
-    </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Albino</h3>
-      <p>Ad Albino si possono eseguire taglio erba, decespugliamento e pulizia delle zone meno comode. Dove il prato è irregolare, arieggiatura e risemina aiutano a migliorare la continuità del verde.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/albino.html">Giardiniere ad Albino</a>
-    </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Caravaggio</h3>
-      <p>A Caravaggio si può lavorare su prato, bordure e aiuole con rasaerba, forbici e attrezzi da rifinitura. Il risultato deve essere pulito nei punti visibili, non solo ordinato al centro del giardino.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/caravaggio.html">Giardiniere a Caravaggio</a>
-    </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Stezzano</h3>
-      <p>Per un giardino a Stezzano si possono contenere siepi, arbusti e piante ornamentali. Il taglio deve ridare forma al verde senza svuotarlo o lasciare rami fuori misura.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/stezzano.html">Giardiniere a Stezzano</a>
-    </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Alzano Lombardo</h3>
-      <p>Ad Alzano Lombardo un intervento può includere prato, siepi e pulizia delle aree difficili da raggiungere. Con decespugliatore e attrezzi da rifinitura si lavora anche vicino a bordi, muri e aiuole.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/alzano-lombardo.html">Giardiniere ad Alzano Lombardo</a>
-    </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Osio Sotto</h3>
-      <p>A Osio Sotto un riordino può partire da taglio prato, rifinitura dei passaggi e pulizia finale. Il soffiatore chiude il lavoro togliendo residui da vialetti, bordi e zone di ingresso.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/osio-sotto.html">Giardiniere a Osio Sotto</a>
-    </div>
-  </article>
-
-  <article class="rank2-city-row">
-    <span>></span>
-    <div>
-      <h3>Nembro</h3>
-      <p>A Nembro si possono gestire potature, tagli controllati e pulizia del materiale di risulta. Quando si lavora su piante sviluppate, conta tagliare dove serve e lasciare l’area ordinata dopo l’intervento.</p>
-      <a class="rank2-text-link" href="/Rank2/aree/nembro.html">Giardiniere a Nembro</a>
-    </div>
-  </article>
-</div>
-
   </section>
   
 <!-- STRISCIA RECENSIONI -->
@@ -893,7 +920,7 @@
     </div>
 
     <figure class="rank2-contact__image">
-      <img src="/img/contatti.jpg" alt="Prato verde davanti a una casa con portico, chiuso da una siepe di lauro" width="1043" height="632" loading="lazy">
+      <img src="/img/aree/aiuola-rocciosa.jpg" alt="Aiuola rocciosa con ghiaia bianca e piante grasse, contro il muro di casa" width="800" height="800" loading="lazy">
     </figure>
   </section>
 
@@ -967,5 +994,6 @@
   </footer>
 
   <script src="/js/navbar.js" defer></script>
+  <script src="/js/aree.js" defer></script>
 </body>
 </html>

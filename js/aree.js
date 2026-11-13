@@ -56,9 +56,12 @@
       return;
     }
 
+    // Una riga senza pagina e' uno <span data-comune>: si accende ma non porta da nessuna parte.
     const righe = new Map();
-    lista.querySelectorAll("a[href]").forEach((riga) => {
-      righe.set(riga.getAttribute("href").replace(/^.*\//, "").replace(/\.html$/, ""), riga);
+    lista.querySelectorAll("a[href], span[data-comune]").forEach((riga) => {
+      const slug = riga.getAttribute("data-comune") ||
+        riga.getAttribute("href").replace(/^.*\//, "").replace(/\.html$/, "");
+      righe.set(slug, riga);
     });
 
     // Una forma senza riga corrispondente resta inerte: accenderla romperebbe la sincronia.
@@ -99,14 +102,80 @@
       });
     };
 
+    // Rotella, solo dove la sezione la chiede (data-aree-ruota) e sotto i 920px: la riga in cima
+    // alla lista e' il comune acceso sulla mappa, e scorrere la lista cambia comune.
+    const ruota = sezione.hasAttribute("data-aree-ruota") ? window.matchMedia("(max-width: 920px)") : null;
+    const ordine = Array.from(righe.keys()).filter((slug) => coppie.some((c) => c.slug === slug));
+    let guidato = false; // scorrimento mosso dal codice, non dal dito
+    let frame;
+
+    const altezzaRiga = () => righe.get(ordine[ordine.length - 1]).getBoundingClientRect().height || 52;
+
+    // Il comune in cima e' l'ultima riga il cui bordo alto sta sopra il bordo della lista.
+    const inCima = () => {
+      const bordo = lista.getBoundingClientRect().top + 1;
+      return ordine.reduce((scelto, slug) =>
+        righe.get(slug).getBoundingClientRect().top <= bordo ? slug : scelto, ordine[0]);
+    };
+
+    const portaInCima = (riga) => {
+      const r = riga.getBoundingClientRect();
+      const l = lista.getBoundingClientRect();
+      guidato = true;
+      lista.scrollTo({
+        top: lista.scrollTop + (r.top - l.top),
+        behavior: motoRidotto.matches ? "auto" : "smooth"
+      });
+      window.setTimeout(() => { guidato = false; }, 420);
+    };
+
     // Il clic fissa la selezione e porta la riga in vista. Non naviga: alla pagina ci si va dal nome.
     const fissa = ({ slug, riga }) => {
+      if (ruota && ruota.matches) {
+        pinned = slug;
+        render();
+        portaInCima(riga);
+        return;
+      }
       pinned = pinned === slug ? null : slug;
       render();
       if (pinned) {
         centra(riga);
       }
     };
+
+    if (ruota) {
+      // Spazio in coda, perche' anche l'ultimo comune possa salire in cima.
+      const misura = () => {
+        lista.style.paddingBottom = ruota.matches
+          ? Math.max(0, lista.clientHeight - altezzaRiga()) + "px"
+          : "";
+      };
+
+      lista.addEventListener("scroll", () => {
+        if (!ruota.matches || guidato) {
+          return;
+        }
+        window.cancelAnimationFrame(frame);
+        frame = window.requestAnimationFrame(() => {
+          const slug = inCima();
+          if (slug !== pinned) {
+            pinned = slug;
+            render();
+          }
+        });
+      }, { passive: true });
+
+      const modo = () => {
+        misura();
+        pinned = ruota.matches ? inCima() : null;
+        render();
+      };
+
+      ruota.addEventListener("change", modo);
+      window.addEventListener("resize", misura);
+      modo();
+    }
 
     coppie.forEach((coppia) => {
       const accendi = () => {
