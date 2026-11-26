@@ -67,3 +67,15 @@
     }
   });
 })();
+
+/* FAQ sempre aperte (Simone, giovedì 26 novembre 2026): le domande non si chiudono. */
+(() => {
+  document.querySelectorAll("details").forEach((d) => { d.open = true; });
+  document.querySelectorAll("[data-aree-acc-item]").forEach((i) => i.classList.add("is-open"));
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("details > summary, .aree-faq__toggle")) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
+  }, true);
+})();

@@ -2564,3 +2564,14 @@ p + p {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ===== Giovedì 26 novembre 2026 (Simone): FAQ sempre aperte e niente numerini sui servizi ===== */
+.svz__num { display: none !important; }
+/* FAQ a fisarmonica delle pagine comune: risposta sempre visibile, niente +/− */
+.aree-faq__acc .aree-faq__item .aree-faq__a { display: block !important; }
+.aree-faq__toggle { cursor: default; }
+.aree-faq__icon { display: none !important; }
+/* FAQ con <details> (servizi e rank 3): sempre aperte, niente freccia */
+details > summary { cursor: default; }
+details > summary::after { display: none !important; }
+details > summary::-webkit-details-marker { display: none; }
