@@ -1,0 +1,17 @@
+/* Pagine comune nuove: foto della hero (una per comune).
+   Stesso schema di .aree-hero--martinengo in style-aree.css. Aggiunto giovedì 26 novembre 2026. */
+.aree-hero--urgnano {
+  background-image:
+    linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)),
+    url("/img/aree/prato-righe-alberi-giardino.jpg");
+}
+.aree-hero--trescore-balneario {
+  background-image:
+    linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)),
+    url("/img/aree/aiuole-terrazzate-muretti.jpg");
+}
+.aree-hero--palazzolo-sull-oglio {
+  background-image:
+    linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)),
+    url("/img/aree/prato-lungo-casa.jpg");
+}
