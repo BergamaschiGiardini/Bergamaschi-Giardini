@@ -31,7 +31,7 @@
 .aree-hero--cavernago {
   background-image:
     linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)),
-    url("/img/aree/cavernago.jpg");
+    url("/img/aree/cavernago-hero.jpg");
 }
 
 .aree-hero--dalmine {
@@ -55,13 +55,14 @@
 .aree-hero--treviglio {
   background-image:
     linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)),
-    url("/img/rank2/semina-prato.jpg");
+    url("/img/rank2/acero-rosso-prato-operaio.jpg");
+  background-position: 70% 50%;
 }
 
 .aree-hero--caravaggio {
   background-image:
     linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)),
-    url("/img/rank2/impianto-irrigazione.jpg");
+    url("/img/rank2/collettore-elettrovalvole-blu-scavo.jpg");
 }
 
 .aree-hero--romano-di-lombardia {
@@ -128,6 +129,12 @@
 /* ===== 4a — QUATTRO COLONNE ARIEGGIATE, FOTO TONDA ===== */
 .svz--colonne { background: var(--svz-bg); }
 .svz--colonne .svz__head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; margin-bottom: 2.25rem; }
+/* Titolo centrato, «Preventivo» a destra sulla stessa riga: le due colonne laterali uguali tengono il titolo al centro, e i 14rem tolti al titolo lasciano a ciascuna almeno 5rem per il tasto. */
+@media (min-width: 621px) {
+  .svz--colonne .svz__head { display: grid; grid-template-columns: 1fr fit-content(calc(100% - 14rem)) 1fr; column-gap: 2rem; }
+  .svz--colonne .svz__head > * { grid-column: 2; }
+  .svz--colonne .svz__head .svz__link { grid-column: 3; grid-row: 2; justify-self: end; align-self: last baseline; white-space: nowrap; }
+}
 .svz--colonne .svz__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem; }
 .svz--colonne .svz__card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.875rem; padding-top: 1.375rem; border-top: 1px solid var(--svz-line); transition: border-color 240ms ease; }
 .svz--colonne .svz__card:hover { border-color: var(--svz-accent); }
@@ -139,6 +146,8 @@
 /* ===== 4b — DUE PER DUE, FOTO VERTICALE ACCANTO AL TESTO ===== */
 .svz--duplice { background: #fff; }
 .svz--duplice .svz__head { margin-bottom: 2rem; }
+.svz--duplice .svz__head-row { flex-wrap: wrap; }
+.svz--duplice .svz__head-row .svz__link { margin-left: auto; }
 .svz--duplice .svz__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.125rem 3.5rem; }
 .svz--duplice .svz__card { display: grid; grid-template-columns: 148px 1fr; gap: 1.375rem; align-items: start; }
 .svz--duplice .svz__card img { aspect-ratio: 4 / 5; object-fit: cover; border-radius: 2px; }
@@ -167,6 +176,7 @@
 .svz--reveal .svz__stage img.is-active { opacity: 1; }
 .svz--reveal .svz__list { display: flex; flex-direction: column; }
 .svz--reveal .svz__list .svz__eyebrow { padding-bottom: 0.875rem; }
+.svz--reveal .svz__head-split { align-items: baseline; }
 .svz--reveal .svz__row { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding-block: 1rem; border-top: 1px solid var(--svz-line); color: var(--svz-primary); transition: color 200ms ease; }
 .svz--reveal .svz__row:last-child { border-bottom: 1px solid var(--svz-line); }
 .svz--reveal .svz__row.is-active { color: var(--svz-accent); }
@@ -1190,7 +1200,21 @@
 .aree-hero--martinengo {
   background-image:
     linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)),
-    url("/img/aree/aiuole-terrazzate-muretti.jpg");
+    url("/img/aree/aiuole-terrazzate-muretti-hero.jpg");
+}
+
+/* Sotto i 620 px la foto della hero in versione telefono (-m, 1080 px). Lunedì 14 dicembre 2026. */
+@media (max-width: 620px) {
+  .aree-hero--bergamo { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/rank2/aiuola-realizzata-bergamo-m.jpg"); }
+  .aree-hero--seriate { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/rank2/prato-giardino-m.jpg"); }
+  .aree-hero--cavernago { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/aree/cavernago-m.jpg"); }
+  .aree-hero--dalmine { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/rank2/manutenzione-m.jpg"); }
+  .aree-hero--stezzano { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/rank2/prato-sintetico-m.jpg"); }
+  .aree-hero--treviglio { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/rank2/acero-rosso-prato-operaio-m.jpg"); background-position: center; }
+  .aree-hero--caravaggio { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/rank2/collettore-elettrovalvole-blu-scavo-m.jpg"); }
+  .aree-hero--romano-di-lombardia { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/rank2/prato-aiuola-m.jpg"); }
+  .aree-hero--cologno-al-serio { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/aree/giardino-sassi-bianchi-lampione-m.jpg"); }
+  .aree-hero--martinengo { background-image: linear-gradient(180deg, rgba(8, 14, 10, 0.3), rgba(8, 14, 10, 0.5)), url("/img/aree/aiuole-terrazzate-muretti-m.jpg"); }
 }
 
 /* mappa delle pagine comune nuove: base condivisa + comune della pagina sopra.

@@ -208,4 +208,25 @@
     <priority>0.75</priority>
   </url>
 
+  <url>
+    <loc>https://bergamaschi-giardini.com/Rank2/aree/zanica.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://bergamaschi-giardini.com/Rank2/aree/verdello.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://bergamaschi-giardini.com/Rank2/aree/albano-sant-alessandro.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
 </urlset>
