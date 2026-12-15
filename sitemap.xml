@@ -189,7 +189,7 @@
 
   <url>
     <loc>https://bergamaschi-giardini.com/Rank2/aree/urgnano.html</loc>
-    <lastmod>2026-11-26</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -225,6 +225,13 @@
   <url>
     <loc>https://bergamaschi-giardini.com/Rank2/aree/albano-sant-alessandro.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+  <url>
+    <loc>https://bergamaschi-giardini.com/Rank2/aree/palosco.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
